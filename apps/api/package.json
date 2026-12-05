@@ -1,0 +1,34 @@
+{
+  "name": "@the-cozy-cup/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsc --project tsconfig.json && (tsc --project tsconfig.json --watch --preserveWatchOutput & node --env-file=../../.env --watch dist/src/main.js)",
+    "build": "tsc --project tsconfig.json",
+    "start": "node dist/src/main.js",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "vitest run",
+    "seed:cafe-content": "node --env-file=../../.env --import tsx src/seed-cafe-content.ts",
+    "seed:owner": "node --env-file=../../.env --import tsx src/seed-owner.ts",
+    "seed:owner:prod": "node dist/src/seed-owner.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@aws-sdk/s3-request-presigner": "^3.1184.0",
+    "@nestjs/common": "^10.4.15",
+    "@nestjs/core": "^10.4.15",
+    "@nestjs/platform-express": "^10.4.15",
+    "@prisma/client": "^6.4.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "razorpay": "^2.9.5",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
