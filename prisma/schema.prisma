@@ -1,0 +1,354 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProductType {
+  CAFE_DRINK
+  CAFE_FOOD
+  RETAIL_BEAN
+  MERCH
+}
+
+enum OrderType {
+  PICKUP
+  LOCAL_DELIVERY
+  DINE_IN_PREORDER
+  SHIPPING
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PLACED
+  ACCEPTED
+  PAID
+  PREPARING
+  READY
+  OUT_FOR_DELIVERY
+  COMPLETED
+  CANCELLED
+  PAYMENT_FAILED
+}
+
+enum PaymentStatus {
+  PENDING
+  AUTHORIZED
+  CAPTURED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum StaffRole {
+  OWNER
+  MANAGER
+  BARISTA
+  FRONT_OF_HOUSE
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  SEATED
+  COMPLETED
+  CANCELLED
+}
+
+enum CouponRedemptionStatus {
+  PENDING
+  APPLIED
+  RELEASED
+}
+
+enum MediaAssetStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  sortOrder Int        @default(0)
+  isActive  Boolean    @default(true)
+  items     MenuItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model MenuItem {
+  id             String        @id @default(cuid())
+  categoryId     String
+  category       Category      @relation(fields: [categoryId], references: [id])
+  name           String
+  slug           String        @unique
+  description    String
+  type           ProductType
+  basePricePaise Int // Store in paise (e.g., 25000 = ₹250.00)
+  isVeg          Boolean       @default(true)
+  inStock        Boolean       @default(true)
+  isFeatured     Boolean       @default(false)
+  isActive       Boolean       @default(true)
+  imageUrl       String
+  modelGlbUrl    String? // Optional path to dedicated 3D .glb asset
+  variants       ItemVariant[]
+  allowedAddons  ItemAddon[]
+  orderItems     OrderItem[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model ItemVariant {
+  id         String      @id @default(cuid())
+  menuItemId String
+  menuItem   MenuItem    @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  label      String // e.g., "Regular 250ml", "Large 350ml", "250g Whole Bean"
+  priceDelta Int         @default(0)
+  isActive   Boolean     @default(true)
+  sku        String?
+  orderItems OrderItem[]
+}
+
+model Addon {
+  id         String      @id @default(cuid())
+  name       String // e.g., "Oat Milk", "Extra Espresso Shot", "Caramel Drizzle"
+  pricePaise Int
+  meshKey    String? // Maps directly to a 3D mesh/material toggle in DrinkCustomizer3D
+  inStock    Boolean     @default(true)
+  items      ItemAddon[]
+}
+
+model ItemAddon {
+  menuItemId String
+  addonId    String
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  addon      Addon    @relation(fields: [addonId], references: [id], onDelete: Cascade)
+
+  @@id([menuItemId, addonId])
+}
+
+model SeatingZone {
+  id           String        @id @default(cuid())
+  name         String // e.g., "Sunny Window Bar", "Cozy Lounge Booth"
+  description  String
+  capacity     Int // Total seats available in this zone per slot
+  dioramaKey   String // Matches 3D diorama preset
+  reservations Reservation[]
+  isActive     Boolean       @default(true)
+}
+
+model Reservation {
+  id            String            @id @default(cuid())
+  bookingCode   String            @unique
+  zoneId        String
+  zone          SeatingZone       @relation(fields: [zoneId], references: [id])
+  customerName  String
+  customerPhone String
+  partySize     Int
+  slotStart     DateTime
+  slotEnd       DateTime
+  notes         String?
+  status        ReservationStatus @default(PENDING)
+  preOrderId    String?           @unique
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([zoneId, slotStart])
+}
+
+model Order {
+  id                String             @id @default(cuid())
+  orderNumber       String             @unique
+  type              OrderType
+  status            OrderStatus        @default(PENDING_PAYMENT)
+  paymentStatus     PaymentStatus      @default(PENDING)
+  currency          String             @default("INR")
+  customerName      String
+  customerPhone     String
+  customerEmail     String?
+  deliveryAddress   Json?
+  pickupSlot        DateTime?
+  subtotalPaise     Int
+  taxPaise          Int // GST breakdown (5% cafe / 12-18% merch)
+  deliveryFeePaise  Int                @default(0)
+  totalPaise        Int
+  discountPaise     Int                @default(0)
+  razorpayOrderId   String?            @unique
+  razorpayPaymentId String?
+  trackingTokenHash String             @unique
+  expiresAt         DateTime?
+  couponId          String?
+  coupon            Coupon?            @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  couponCode        String?
+  couponRedemption  CouponRedemption?
+  items             OrderItem[]
+  paymentAttempts   PaymentAttempt[]
+  statusEvents      OrderStatusEvent[]
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+}
+
+model OrderItem {
+  id             String       @id @default(cuid())
+  orderId        String
+  order          Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId     String
+  menuItem       MenuItem     @relation(fields: [menuItemId], references: [id])
+  variantId      String?
+  variant        ItemVariant? @relation(fields: [variantId], references: [id])
+  quantity       Int
+  variantLabel   String?
+  addonsSnapshot Json? // [{ name, pricePaise }] frozen at purchase time
+  unitPricePaise Int
+}
+
+model StaffUser {
+  id           String                    @id @default(cuid())
+  email        String                    @unique
+  displayName  String
+  passwordHash String
+  role         StaffRole                 @default(FRONT_OF_HOUSE)
+  isActive     Boolean                   @default(true)
+  sessions     StaffSession[]
+  overrides    StaffPermissionOverride[]
+  auditLogs    AuditLog[]
+  mediaAssets  MediaAsset[]
+  createdAt    DateTime                  @default(now())
+  updatedAt    DateTime                  @updatedAt
+}
+
+model StaffSession {
+  id            String    @id @default(cuid())
+  tokenHash     String    @unique
+  csrfTokenHash String
+  staffUserId   String
+  staffUser     StaffUser @relation(fields: [staffUserId], references: [id], onDelete: Cascade)
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([staffUserId, expiresAt])
+}
+
+model StaffPermissionOverride {
+  id          String    @id @default(cuid())
+  staffUserId String
+  staffUser   StaffUser @relation(fields: [staffUserId], references: [id], onDelete: Cascade)
+  permission  String
+  allowed     Boolean
+  createdAt   DateTime  @default(now())
+
+  @@unique([staffUserId, permission])
+}
+
+model AuditLog {
+  id        String     @id @default(cuid())
+  actorId   String?
+  actor     StaffUser? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  details   Json?
+  createdAt DateTime   @default(now())
+
+  @@index([actorId, createdAt])
+  @@index([entity, entityId, createdAt])
+}
+
+model PaymentAttempt {
+  id                String        @id @default(cuid())
+  orderId           String
+  order             Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  provider          String        @default("RAZORPAY")
+  providerOrderId   String?       @unique
+  providerPaymentId String?       @unique
+  status            PaymentStatus @default(PENDING)
+  amountPaise       Int
+  currency          String        @default("INR")
+  failureCode       String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([orderId, createdAt])
+}
+
+model PaymentWebhookEvent {
+  id              String    @id @default(cuid())
+  provider        String
+  providerEventId String    @unique
+  eventType       String
+  payloadHash     String
+  processedAt     DateTime?
+  createdAt       DateTime  @default(now())
+}
+
+model OrderStatusEvent {
+  id        String       @id @default(cuid())
+  orderId   String
+  order     Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  from      OrderStatus?
+  to        OrderStatus
+  actorId   String?
+  reason    String?
+  createdAt DateTime     @default(now())
+
+  @@index([orderId, createdAt])
+}
+
+model Coupon {
+  id              String             @id @default(cuid())
+  code            String             @unique
+  discountPercent Int?
+  discountPaise   Int?
+  minimumSubtotal Int                @default(0)
+  maximumDiscount Int?
+  startsAt        DateTime?
+  expiresAt       DateTime?
+  usageLimit      Int?
+  usageCount      Int                @default(0)
+  isActive        Boolean            @default(true)
+  redemptions     CouponRedemption[]
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  orders          Order[]
+}
+
+model CouponRedemption {
+  id        String                 @id @default(cuid())
+  couponId  String
+  coupon    Coupon                 @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  orderId   String                 @unique
+  order     Order                  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    CouponRedemptionStatus @default(PENDING)
+  createdAt DateTime               @default(now())
+  updatedAt DateTime               @updatedAt
+
+  @@index([couponId, status])
+}
+
+model BusinessSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model MediaAsset {
+  id           String           @id @default(cuid())
+  objectKey    String           @unique
+  publicUrl    String?
+  contentType  String
+  sizeBytes    Int
+  status       MediaAssetStatus @default(PENDING)
+  uploadedById String
+  uploadedBy   StaffUser        @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([uploadedById, createdAt])
+  @@index([status, createdAt])
+}
