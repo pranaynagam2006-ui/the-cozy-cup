@@ -1,0 +1,65 @@
+{
+  "name": "the-cozy-cup",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+  },
+  "workspaces": [
+    "apps/api"
+  ],
+  "scripts": {
+    "dev": "BROWSERSLIST_CONFIG=.browserslistrc next dev",
+    "build": "BROWSERSLIST_CONFIG=.browserslistrc next build",
+    "start": "BROWSERSLIST_CONFIG=.browserslistrc next start",
+    "lint": "eslint src apps/api/src",
+    "typecheck": "tsc --noEmit && npm --workspace @the-cozy-cup/api run typecheck",
+    "test": "npm --workspace @the-cozy-cup/api test",
+    "db:generate": "prisma generate",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:seed-cafe-content": "npm --workspace @the-cozy-cup/api run seed:cafe-content",
+    "db:seed-owner": "npm --workspace @the-cozy-cup/api run seed:owner",
+    "api:dev": "npm --workspace @the-cozy-cup/api run dev",
+    "api:build": "npm --workspace @the-cozy-cup/api run build"
+  },
+  "dependencies": {
+    "@nestjs/throttler": "^6.8.0",
+    "@prisma/client": "^6.4.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.4.7",
+    "gsap": "^3.15.1",
+    "lucide-react": "^0.475.0",
+    "next": "^15.2.0",
+    "razorpay": "^2.9.5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-error-boundary": "^5.0.0",
+    "tailwind-merge": "^3.0.1",
+    "three": "^0.173.0",
+    "zod": "^3.24.2",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.0",
+    "@gltf-transform/cli": "^4.0.8",
+    "@gltf-transform/core": "^4.1.1",
+    "@gltf-transform/extensions": "^4.1.1",
+    "@gltf-transform/functions": "^4.1.1",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@types/three": "^0.173.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.19.0",
+    "eslint-config-next": "^15.5.29",
+    "gltfjsx": "^6.5.3",
+    "postcss": "^8.5.2",
+    "prisma": "^6.4.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
