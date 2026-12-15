@@ -4,7 +4,7 @@ import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module";
 
 async function bootstrap(): Promise<void> {
-  const parsedPort = Number(process.env.API_PORT ?? 4000);
+  const parsedPort = Number(process.env.PORT ?? process.env.API_PORT ?? 4000);
   if (!Number.isInteger(parsedPort) || parsedPort < 1 || parsedPort > 65535) {
     throw new Error("API_PORT must be an integer between 1 and 65535");
   }
