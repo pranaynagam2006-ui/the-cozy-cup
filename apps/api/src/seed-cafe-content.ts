@@ -105,8 +105,8 @@ async function loadCafeContent(): Promise<CafeContent> {
 
 async function seedCafeContent(): Promise<void> {
   try {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error("Fictional sample content cannot be seeded in production.");
+    if (process.env.NODE_ENV === "production" && process.env.DEMO_CONTENT_SEED_ENABLED !== "true") {
+      throw new Error("Production demo seeding requires DEMO_CONTENT_SEED_ENABLED=true for an explicitly authorized one-time seed.");
     }
 
     const data = await loadCafeContent();
