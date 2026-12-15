@@ -1,0 +1,213 @@
+{
+  "_contentNote": "Fictional example content for local learning only. Verify cafe details, recipes, allergens, prices, contact information, and policies before public use.",
+  "categories": [
+    { "name": "Espresso Bar", "slug": "espresso-bar", "sortOrder": 1 },
+    { "name": "Coffee & Tea", "slug": "coffee-and-tea", "sortOrder": 2 },
+    { "name": "Bakery & Bites", "slug": "bakery-and-bites", "sortOrder": 3 },
+    { "name": "At Home", "slug": "at-home", "sortOrder": 4 }
+  ],
+  "addons": [
+    { "name": "Oat milk", "pricePaise": 3000, "meshKey": "milk-oat" },
+    {
+      "name": "Extra espresso shot",
+      "pricePaise": 4000,
+      "meshKey": "espresso-shot"
+    },
+    { "name": "Vanilla syrup", "pricePaise": 2500, "meshKey": "vanilla-syrup" }
+  ],
+  "products": [
+    {
+      "name": "House Cappuccino",
+      "slug": "house-cappuccino",
+      "categorySlug": "espresso-bar",
+      "description": "A double shot of house espresso softened with steamed milk and finished with a silky cap of foam.",
+      "type": "CAFE_DRINK",
+      "basePricePaise": 18000,
+      "isVeg": true,
+      "isFeatured": true,
+      "modelGlbUrl": "/models/cup.glb",
+      "variants": [
+        { "label": "Regular · 180 ml", "priceDelta": 0 },
+        { "label": "Large · 260 ml", "priceDelta": 5000 }
+      ],
+      "addons": ["Oat milk", "Extra espresso shot", "Vanilla syrup"]
+    },
+    {
+      "name": "Flat White",
+      "slug": "flat-white",
+      "categorySlug": "espresso-bar",
+      "description": "A balanced double espresso folded with velvety microfoam for a smooth, full-bodied cup.",
+      "type": "CAFE_DRINK",
+      "basePricePaise": 20000,
+      "isVeg": true,
+      "variants": [
+        { "label": "Regular · 180 ml", "priceDelta": 0 },
+        { "label": "Large · 240 ml", "priceDelta": 4000 }
+      ],
+      "addons": ["Oat milk", "Extra espresso shot"]
+    },
+    {
+      "name": "Classic Espresso",
+      "slug": "classic-espresso",
+      "categorySlug": "espresso-bar",
+      "description": "A concentrated shot with a rounded body and a gently sweet finish.",
+      "type": "CAFE_DRINK",
+      "basePricePaise": 12000,
+      "isVeg": true,
+      "variants": [
+        { "label": "Single", "priceDelta": 0 },
+        { "label": "Double", "priceDelta": 6000 }
+      ],
+      "addons": ["Extra espresso shot"]
+    },
+    {
+      "name": "Mocha",
+      "slug": "mocha",
+      "categorySlug": "espresso-bar",
+      "description": "Rich cocoa meets a double espresso and steamed milk for a quietly indulgent classic.",
+      "type": "CAFE_DRINK",
+      "basePricePaise": 22000,
+      "isVeg": true,
+      "variants": [
+        { "label": "Regular · 240 ml", "priceDelta": 0 },
+        { "label": "Large · 350 ml", "priceDelta": 5000 }
+      ],
+      "addons": ["Oat milk", "Extra espresso shot"]
+    },
+    {
+      "name": "South Indian Filter Coffee",
+      "slug": "south-indian-filter-coffee",
+      "categorySlug": "coffee-and-tea",
+      "description": "Slow-brewed filter coffee poured with hot milk, made for an unhurried morning.",
+      "type": "CAFE_DRINK",
+      "basePricePaise": 14000,
+      "isVeg": true,
+      "variants": [
+        { "label": "Small · 150 ml", "priceDelta": 0 },
+        { "label": "Large · 220 ml", "priceDelta": 4000 }
+      ],
+      "addons": ["Oat milk"]
+    },
+    {
+      "name": "Iced Vanilla Latte",
+      "slug": "iced-vanilla-latte",
+      "categorySlug": "coffee-and-tea",
+      "description": "Chilled espresso, cold milk, and a delicate touch of vanilla over ice.",
+      "type": "CAFE_DRINK",
+      "basePricePaise": 24000,
+      "isVeg": true,
+      "variants": [
+        { "label": "Regular · 300 ml", "priceDelta": 0 },
+        { "label": "Large · 450 ml", "priceDelta": 5000 }
+      ],
+      "addons": ["Oat milk", "Extra espresso shot", "Vanilla syrup"]
+    },
+    {
+      "name": "Masala Chai",
+      "slug": "masala-chai",
+      "categorySlug": "coffee-and-tea",
+      "description": "Black tea simmered slowly with milk and warming spices, served piping hot.",
+      "type": "CAFE_DRINK",
+      "basePricePaise": 12000,
+      "isVeg": true,
+      "variants": [
+        { "label": "Small · 180 ml", "priceDelta": 0 },
+        { "label": "Large · 280 ml", "priceDelta": 3000 }
+      ],
+      "addons": []
+    },
+    {
+      "name": "Butter Croissant",
+      "slug": "butter-croissant",
+      "categorySlug": "bakery-and-bites",
+      "description": "A golden, flaky pastry with delicate butter layers. Best enjoyed warm alongside a fresh coffee.",
+      "type": "CAFE_FOOD",
+      "basePricePaise": 18000,
+      "isVeg": true,
+      "variants": [],
+      "addons": []
+    },
+    {
+      "name": "Banana Walnut Loaf",
+      "slug": "banana-walnut-loaf",
+      "categorySlug": "bakery-and-bites",
+      "description": "A soft, gently spiced banana loaf with toasted walnuts in every slice.",
+      "type": "CAFE_FOOD",
+      "basePricePaise": 16000,
+      "isVeg": true,
+      "variants": [],
+      "addons": []
+    },
+    {
+      "name": "Grilled Cheese Toastie",
+      "slug": "grilled-cheese-toastie",
+      "categorySlug": "bakery-and-bites",
+      "description": "Sourdough toasted crisp around a generous, melted cheese filling.",
+      "type": "CAFE_FOOD",
+      "basePricePaise": 28000,
+      "isVeg": true,
+      "variants": [],
+      "addons": []
+    },
+    {
+      "name": "House Blend Beans · 250 g",
+      "slug": "house-blend-beans-250g",
+      "categorySlug": "at-home",
+      "description": "Our everyday espresso-style blend, packed whole so you can grind it fresh at home.",
+      "type": "RETAIL_BEAN",
+      "basePricePaise": 42000,
+      "isVeg": true,
+      "variants": [],
+      "addons": []
+    }
+  ],
+  "zones": [
+    {
+      "name": "Window Counter",
+      "description": "Settle in at the counter and watch the neighborhood pass by.",
+      "capacity": 6,
+      "dioramaKey": "cafe"
+    },
+    {
+      "name": "Community Table",
+      "description": "A generous shared table for catching up over coffee and something to eat.",
+      "capacity": 8,
+      "dioramaKey": "cafe"
+    },
+    {
+      "name": "Quiet Nook",
+      "description": "A tucked-away corner for a slower coffee break.",
+      "capacity": 4,
+      "dioramaKey": "cafe"
+    }
+  ],
+  "settings": {
+    "business.currency": "INR",
+    "business.timeZone": "Asia/Kolkata",
+    "business.address": "12, 100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560038",
+    "business.phone": "+91 80 4000 0285",
+    "business.email": "hello@thecozycup.cafe",
+    "business.openingHours": {
+      "monday": [],
+      "tuesday": [{ "open": "08:00", "close": "19:00" }],
+      "wednesday": [{ "open": "08:00", "close": "19:00" }],
+      "thursday": [{ "open": "08:00", "close": "19:00" }],
+      "friday": [{ "open": "08:00", "close": "20:00" }],
+      "saturday": [{ "open": "09:00", "close": "20:00" }],
+      "sunday": [{ "open": "09:00", "close": "18:00" }]
+    },
+    "checkout.taxBasisPoints": 500,
+    "checkout.deliveryFeePaise": 4000,
+    "checkout.deliveryEnabled": false,
+    "checkout.deliveryPostalCodes": [],
+    "reservations.durationMinutes": 90
+  },
+  "coupon": {
+    "code": "LEARN10",
+    "discountPercent": 10,
+    "minimumSubtotal": 30000,
+    "maximumDiscount": 10000,
+    "usageLimit": 50,
+    "isActive": true
+  }
+}
