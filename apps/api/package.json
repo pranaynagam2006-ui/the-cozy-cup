@@ -10,7 +10,8 @@
     "test": "vitest run",
     "seed:cafe-content": "node --env-file=../../.env --import tsx src/seed-cafe-content.ts",
     "seed:owner": "node --env-file=../../.env --import tsx src/seed-owner.ts",
-    "seed:owner:prod": "node dist/src/seed-owner.js"
+    "seed:owner:prod": "node dist/src/seed-owner.js",
+    "prebuild": "node scripts/migrate-if-production.cjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1184.0",
